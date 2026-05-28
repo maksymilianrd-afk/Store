@@ -1,0 +1,61 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__inner">
+
+      <a href="{{ routes.root_url }}" class="site-footer__logo" aria-label="{{ shop.name }} home">
+        Desk<span class="site-footer__logo-paw">Paws</span>
+      </a>
+
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' -%}
+            <a
+              href="{{ block.settings.url }}"
+              class="site-footer__link"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.label }}
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          <a href="/policies/privacy-policy" class="site-footer__link">Privacy</a>
+          <a href="/policies/refund-policy" class="site-footer__link">Returns</a>
+          <a href="/policies/shipping-policy" class="site-footer__link">Shipping</a>
+          <a href="mailto:hello@deskpaws.com" class="site-footer__link">Contact</a>
+        {%- endfor -%}
+      </nav>
+
+      <p class="site-footer__copy">
+        © {{ 'now' | date: '%Y' }} DeskPaws. Made with 🐾 for WFH cat parents.
+        &ensp;·&ensp;
+        <a href="mailto:hello@deskpaws.com" class="site-footer__link">hello@deskpaws.com</a>
+      </p>
+
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Footer link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

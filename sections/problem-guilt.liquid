@@ -1,0 +1,130 @@
+<section class="problem section--sand">
+  <div class="container">
+    <div class="problem__grid">
+
+      <!-- ── Copy column ── -->
+      <div class="problem__copy">
+
+        <p class="problem__label fade-up">The daily reality</p>
+
+        <h2 class="problem__headline fade-up">
+          {{- section.settings.headline | default: 'You know the routine.' -}}
+        </h2>
+
+        <p class="problem__body fade-up">
+          {{- section.settings.body | default: 'You sit down, open the laptop, and within two minutes there they are — strolling across the keyboard, parking between you and the monitor, "helping" you send TGFFFF8F4$$ to the group chat. You move them. They come back. The Zoom call starts.' -}}
+        </p>
+
+        <!-- Three chaos icons -->
+        <ul class="problem__chaos-list fade-up" data-stagger>
+          <li class="problem__chaos-item">
+            <span class="problem__chaos-emoji" aria-hidden="true">⌨️</span>
+            <span>Keyboard takeover — twice before 9am</span>
+          </li>
+          <li class="problem__chaos-item">
+            <span class="problem__chaos-emoji" aria-hidden="true">📹</span>
+            <span>Uninvited Zoom co-presenter</span>
+          </li>
+          <li class="problem__chaos-item">
+            <span class="problem__chaos-emoji" aria-hidden="true">💼</span>
+            <span>Lap warmth > getting anything done</span>
+          </li>
+        </ul>
+
+        <div class="problem__rule fade-up"></div>
+
+        <!-- The guilt turn -->
+        <p class="problem__guilt-head fade-up">
+          {{- section.settings.guilt_text | default: 'And here's the part nobody says out loud: moving them off the desk doesn't feel like winning. It feels like turning your friend away.' -}}
+        </p>
+
+        <p class="problem__body fade-up">
+          They just want to be near you — which is why every "solution" you've tried has failed.
+        </p>
+
+        <!-- Failed fixes -->
+        <ul class="problem__fails fade-up" data-stagger aria-label="Things that didn't work">
+          <li class="problem__fail">
+            <span class="problem__fail-x" aria-hidden="true">✕</span>
+            <span class="problem__fail-text">Floor bed they never use</span>
+          </li>
+          <li class="problem__fail">
+            <span class="problem__fail-x" aria-hidden="true">✕</span>
+            <span class="problem__fail-text">Closed office door (and the guilt)</span>
+          </li>
+          <li class="problem__fail">
+            <span class="problem__fail-x" aria-hidden="true">✕</span>
+            <span class="problem__fail-text">Lap — warm but no hands</span>
+          </li>
+        </ul>
+
+        <!-- Transition line -->
+        <p class="problem__transition fade-up">
+          So we stopped trying to keep cats <em>off</em> the desk.<br>
+          We built them a better place <em>to be on it.</em>
+        </p>
+
+      </div>
+
+      <!-- ── Visual column ── -->
+      <div class="problem__visual fade-right">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt="{{ section.settings.image.alt | default: 'Cat taking over a keyboard' }}"
+            loading="lazy"
+            width="800"
+            height="1067"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'product-clamp.jpg' | asset_url }}"
+            alt="DeskPaws G-clamp close-up showing secure desk attachment"
+            loading="lazy"
+            width="800"
+            height="1067"
+          >
+        {%- endif -%}
+        <p class="problem__visual-caption">
+          "They just want<br>to be near you."
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problem + Guilt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "You know the routine."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text",
+      "default": "You sit down, open the laptop, and within two minutes there they are — strolling across the keyboard, parking between you and the monitor, \"helping\" you send TGFFFF8F4$$ to the group chat."
+    },
+    {
+      "type": "textarea",
+      "id": "guilt_text",
+      "label": "The guilt turn text",
+      "default": "And here's the part nobody says out loud: moving them off the desk doesn't feel like winning. It feels like turning your friend away."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Section image",
+      "info": "Ideally a candid shot of a cat on a keyboard or desk"
+    }
+  ],
+  "presets": [
+    { "name": "Problem + Guilt" }
+  ]
+}
+{% endschema %}

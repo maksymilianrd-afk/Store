@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "The clamp-on desk bed for WFH cat parents",
+        "subheadline": "The clamp-on desk bed that gives your cat their own space — right next to yours. No drilling. No drama. Just a very happy cat.",
+        "cta_text": "Claim My Cat's Spot — $49"
+      }
+    },
+    "problem": {
+      "type": "problem-guilt",
+      "settings": {
+        "headline": "You know the routine.",
+        "body": "You sit down, open the laptop, and within two minutes there they are — strolling across the keyboard, parking between you and the monitor, \"helping\" you send TGFFFF8F4$$ to the group chat. You move them. They come back. The Zoom call starts.",
+        "guilt_text": "And here's the part nobody says out loud: moving them off the desk doesn't feel like winning. It feels like turning your friend away."
+      }
+    },
+    "reveal": {
+      "type": "reveal-how-it-works",
+      "settings": {
+        "headline": "Same cat. Same desk. Completely different day.",
+        "subhead": "They hop into their spot the moment you sit down — close enough to pet with one hand while you type with the other. The keyboard is yours again. The call goes uninterrupted.",
+        "quote_text": "She naps in it all day while I work and completely ignores my desk now. Best purchase I've made for working from home.",
+        "quote_author": "— Sarah M., verified buyer",
+        "cta_text": "I Want That Workday →"
+      }
+    },
+    "why": {
+      "type": "why-it-works",
+      "settings": {
+        "headline": "Most desk beds are flat. Cats hate flat.",
+        "body": "Flat hammocks leave your cat exposed — so half the time they ignore it and climb back onto your keyboard. DeskPaws is a deep, wrap-around nest. Cats are wired to seek cosy, enclosed spaces, so they sink in and stay. The shape isn't a style choice — it's why your cat will actually use it."
+      }
+    },
+    "proof": {
+      "type": "social-proof",
+      "settings": {
+        "headline": "Cats claim it faster than their owners expect."
+      },
+      "blocks": {}
+    },
+    "faq": {
+      "type": "faq-final-cta",
+      "settings": {
+        "faq_headline": "Everything you want to know before you buy.",
+        "cta_headline": "Give your cat their spot. Get your desk back.",
+        "cta_sub": "Closeness without chaos. A happy cat one hand-reach away — and a keyboard that's finally yours.",
+        "cta_btn": "Claim My Cat's Spot — $49"
+      },
+      "blocks": {}
+    }
+  },
+  "order": [
+    "hero",
+    "problem",
+    "reveal",
+    "why",
+    "proof",
+    "faq"
+  ]
+}

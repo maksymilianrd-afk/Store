@@ -1,0 +1,69 @@
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="site-header__inner">
+
+      <!-- Logo -->
+      <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }} home">
+        {%- if section.settings.logo_image != blank -%}
+          <img
+            src="{{ section.settings.logo_image | image_url: height: 40 }}"
+            alt="{{ shop.name }}"
+            width="{{ section.settings.logo_image.width }}"
+            height="40"
+            loading="eager"
+          >
+        {%- else -%}
+          Desk<span class="site-header__logo-paw">Paws</span>
+        {%- endif -%}
+      </a>
+
+      <!-- Actions -->
+      <nav class="site-header__actions">
+        {%- if section.settings.show_cta_button -%}
+          <a href="#product-cta" class="btn btn--primary header-cta">
+            {{ section.settings.cta_text | default: 'Get DeskPaws — $49' }}
+          </a>
+        {%- endif -%}
+
+        <!-- Cart -->
+        <a href="{{ routes.cart_url }}" class="cart-link" aria-label="Cart ({{ cart.item_count }} items)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="cart-badge" aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+      </nav>
+
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image",
+      "info": "Leave blank to use the text logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta_button",
+      "label": "Show CTA button in header",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Header CTA text",
+      "default": "Get DeskPaws — $49"
+    }
+  ]
+}
+{% endschema %}

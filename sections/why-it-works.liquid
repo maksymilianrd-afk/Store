@@ -1,0 +1,129 @@
+<section class="why section--sand">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="why__header">
+      <p class="why__label fade-up">Built for how cats actually behave</p>
+      <h2 class="why__headline fade-up">
+        {{- section.settings.headline | default: 'Most desk beds are flat.<br>Cats hate flat.' -}}
+      </h2>
+      <p class="why__body fade-up">
+        {{- section.settings.body | default: 'Flat hammocks leave your cat exposed — so half the time they ignore it and climb back onto your keyboard. DeskPaws is a deep, wrap-around nest. Cats are wired to seek cosy, enclosed spaces, so they sink in and stay. The shape isn't a style choice — it's why your cat will actually use it.' -}}
+      </p>
+    </div>
+
+    <!-- Flat vs nest comparison -->
+    <div class="why__comparison fade-up">
+
+      <div class="why__comp-card why__comp-card--bad">
+        <div class="why__comp-label why__comp-label--bad">Flat hammock ✕</div>
+        <img
+          class="why__comp-img"
+          src="{{ 'product-empty-topdown.png' | asset_url }}"
+          alt="Flat cat hammock — cat exposed, no nest feeling"
+          loading="lazy"
+          width="600"
+          height="750"
+          style="filter: grayscale(0.6); opacity:0.6;"
+        >
+        <div class="why__comp-desc">
+          Open and exposed. Cats feel vulnerable — they ignore it and go back to your keyboard.
+        </div>
+      </div>
+
+      <div class="why__comp-card">
+        <div class="why__comp-label why__comp-label--good">DeskPaws deep nest ✓</div>
+        <img
+          class="why__comp-img"
+          src="{{ 'hero-cat-top.png' | asset_url }}"
+          alt="Cat sunk into DeskPaws deep nest, curled and content"
+          loading="lazy"
+          width="600"
+          height="750"
+        >
+        <div class="why__comp-desc">
+          Deep bowl shape mimics a burrow. Cats feel safe, sink in, and stay all day.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Spec tiles -->
+    <p class="why__specs-label fade-up">The specs that matter</p>
+
+    <div class="why__specs" data-stagger>
+
+      <div class="why__spec fade-up">
+        <span class="why__spec-icon" aria-hidden="true">🏋️</span>
+        <h3 class="why__spec-title">Holds up to 50 lbs</h3>
+        <p class="why__spec-desc">Handles even the chonkiest coworker. No wobble, no sag.</p>
+      </div>
+
+      <div class="why__spec fade-up">
+        <span class="why__spec-icon" aria-hidden="true">🛡️</span>
+        <h3 class="why__spec-title">Won't scratch your desk</h3>
+        <p class="why__spec-desc">Thick rubber pads on every contact point. Zero marks, guaranteed.</p>
+      </div>
+
+      <div class="why__spec fade-up">
+        <span class="why__spec-icon" aria-hidden="true">🔒</span>
+        <h3 class="why__spec-title">Locks on, stays on</h3>
+        <p class="why__spec-desc">Industrial-grade metal G-clamp. Tighten by hand — once it's on, it doesn't move.</p>
+      </div>
+
+      <div class="why__spec fade-up">
+        <span class="why__spec-icon" aria-hidden="true">🧺</span>
+        <h3 class="why__spec-title">Hand-washable sherpa</h3>
+        <p class="why__spec-desc">Pop off the cover, wash on cool, rehang. Fresh bed in 20 minutes.</p>
+      </div>
+
+    </div>
+
+    <!-- Product images strip -->
+    <div class="why__img-strip fade-up" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;">
+      <div style="border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:var(--c-cream);">
+        <img src="{{ 'product-floating-front.png' | asset_url }}" alt="DeskPaws front view showing sherpa nest and G-clamp" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:var(--c-cream);">
+        <img src="{{ 'product-texture.png' | asset_url }}" alt="Close-up of DeskPaws premium sherpa texture" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div style="border-radius:var(--r-lg);overflow:hidden;aspect-ratio:3/4;background:var(--c-cream);">
+        <img src="{{ 'product-clamp.jpg' | asset_url }}" alt="DeskPaws matte-black G-clamp mechanism close-up" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+
+    <!-- Desk fit note -->
+    <div class="why__fit-note fade-up">
+      <span class="why__fit-icon" aria-hidden="true">ℹ</span>
+      <span>
+        <strong>Desk compatibility:</strong> Works with wood, marble, and metal desks (edges up to 4.5 cm thick).
+        Not ideal for thin tempered glass or desks with a very thick lipped underside —
+        not sure? Message us at <a href="mailto:hello@deskpaws.com" style="color:var(--c-terracotta)">hello@deskpaws.com</a> before you buy, we'll tell you straight.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why It Works + Safe",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Most desk beds are flat. Cats hate flat."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "Flat hammocks leave your cat exposed — so half the time they ignore it and climb back onto your keyboard. DeskPaws is a deep, wrap-around nest. The shape isn't a style choice — it's why your cat will actually use it."
+    }
+  ],
+  "presets": [
+    { "name": "Why It Works + Safe" }
+  ]
+}
+{% endschema %}

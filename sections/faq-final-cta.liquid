@@ -1,0 +1,189 @@
+<section class="faq-cta section--sand" id="product-cta">
+  <div class="container">
+    <div class="faq-cta__grid">
+
+      <!-- ── FAQ column ── -->
+      <div class="faq-col">
+        <p class="faq__label fade-up">Common questions</p>
+        <h2 class="faq__headline fade-up">
+          {{- section.settings.faq_headline | default: 'Everything you want to know before you buy.' -}}
+        </h2>
+
+        <div class="faq__list" role="list">
+
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq' -%}
+              <div class="faq__item fade-up" role="listitem" {{ block.shopify_attributes }}>
+                <button
+                  class="faq__q"
+                  aria-expanded="false"
+                  aria-controls="faq-answer-{{ forloop.index }}"
+                >
+                  {{ block.settings.question }}
+                  <svg class="faq__chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="faq__answer" id="faq-answer-{{ forloop.index }}" role="region">
+                  <div class="faq__answer-inner">
+                    <p class="faq__a">{{ block.settings.answer }}</p>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- else -%}
+
+            <!-- Default FAQ items -->
+            {%- assign default_faqs = "Will my cat actually use it?|Most cats claim it within a day — especially with a pinch of catnip in the nest. The deep bowl shape triggers their instinct to seek enclosed, cosy spots. If your cat doesn't take to it within 30 days, our guarantee covers you — full refund, keep the bed.;How much weight does it hold?|Up to 50 lbs (22 kg). It's been tested with large breeds including Maine Coons and Ragdolls. No wobble at any weight within that limit.;Will it damage or scratch my desk?|No. Every contact point has thick silicone-rubber pads. We've tested it on wood, marble, and powder-coated metal — zero marks.;Is it stable when my cat jumps in?|Yes. The matte-black metal G-clamp locks tight and doesn't flex under impact. The woven base adds rigidity. Once on, it stays put.;Which desks does it fit?|Wood, marble, and metal desks with edge thickness up to 4.5 cm. Not suitable for thin tempered glass or desks with a heavily lipped underside. Unsure? Email hello@deskpaws.com — we'll confirm before you buy.;How do I clean it?|Unclip the sherpa cover, hand-wash in cool water with mild detergent, air dry flat. Ready again in a couple of hours." | split: ";" -%}
+
+            {%- for faq_item in default_faqs -%}
+              {%- assign faq_parts = faq_item | split: "|" -%}
+              <div class="faq__item fade-up">
+                <button class="faq__q" aria-expanded="false" aria-controls="faq-default-{{ forloop.index }}">
+                  {{ faq_parts[0] }}
+                  <svg class="faq__chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="faq__answer" id="faq-default-{{ forloop.index }}" role="region">
+                  <div class="faq__answer-inner">
+                    <p class="faq__a">{{ faq_parts[1] }}</p>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+
+          {%- endfor -%}
+
+        </div>
+      </div>
+
+      <!-- ── Final CTA panel ── -->
+      <div class="final-cta-col">
+        <div class="final-cta fade-up">
+
+          {%- if section.settings.cta_image != blank -%}
+            <div style="width:100%;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--c-sand);margin-bottom:.5rem;">
+              <img
+                src="{{ section.settings.cta_image | image_url: width: 600 }}"
+                alt="{{ section.settings.cta_image.alt | default: 'DeskPaws cat bed' }}"
+                loading="lazy"
+                width="600"
+                height="450"
+                style="width:100%;height:100%;object-fit:cover;"
+              >
+            </div>
+          {%- else -%}
+            <div style="width:100%;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--c-sand);margin-bottom:.5rem;">
+              <img
+                src="{{ 'hero-cat-top.png' | asset_url }}"
+                alt="Cat curled up in DeskPaws — looking peaceful"
+                loading="lazy"
+                width="600"
+                height="450"
+                style="width:100%;height:100%;object-fit:cover;"
+              >
+            </div>
+          {%- endif -%}
+
+          <h2 class="final-cta__headline">
+            {{- section.settings.cta_headline | default: 'Give your cat their spot.<br>Get your desk back.' -}}
+          </h2>
+
+          <p class="final-cta__sub">
+            {{- section.settings.cta_sub | default: 'Closeness without chaos. A happy cat one hand-reach away — and a keyboard that's finally yours.' -}}
+          </p>
+
+          <div class="final-cta__pricing">
+            <span class="final-cta__anchor">Premium desk beds: $150–$179</span>
+            <span class="final-cta__price">$49</span>
+          </div>
+
+          <div class="final-cta__guarantee">
+            🐾 30-day happy-cat guarantee. If your cat snubs it, we refund you in full — keep the bed.
+          </div>
+
+          <a href="/cart/add" class="btn btn--primary final-cta__btn">
+            {{- section.settings.cta_btn | default: 'Claim My Cat's Spot — $49' -}}
+          </a>
+
+          <ul class="final-cta__trust" aria-label="Trust signals">
+            <li class="final-cta__trust-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Secure checkout
+            </li>
+            <li class="final-cta__trust-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Visa · PayPal · Apple Pay
+            </li>
+            <li class="final-cta__trust-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              hello@deskpaws.com
+            </li>
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ + Final CTA",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_headline",
+      "label": "FAQ headline",
+      "default": "Everything you want to know before you buy."
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_image",
+      "label": "CTA panel image",
+      "info": "Recommend: warm lifestyle photo — ends the page on the dream"
+    },
+    {
+      "type": "text",
+      "id": "cta_headline",
+      "label": "CTA headline",
+      "default": "Give your cat their spot. Get your desk back."
+    },
+    {
+      "type": "textarea",
+      "id": "cta_sub",
+      "label": "CTA sub-copy",
+      "default": "Closeness without chaos. A happy cat one hand-reach away — and a keyboard that's finally yours."
+    },
+    {
+      "type": "text",
+      "id": "cta_btn",
+      "label": "CTA button text",
+      "default": "Claim My Cat's Spot — $49"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ + Final CTA" }
+  ]
+}
+{% endschema %}

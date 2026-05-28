@@ -1,0 +1,170 @@
+<section class="proof section--cream">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="proof__header">
+      <h2 class="proof__headline fade-up">
+        {{- section.settings.headline | default: 'Cats claim it faster than their owners expect.' -}}
+      </h2>
+      <div class="proof__stat-bar fade-up" role="img" aria-label="4.8 star average rating">
+        <span class="proof__stars" aria-hidden="true">★★★★★</span>
+        <span class="proof__stat-avg">4.8</span>
+        <span class="proof__stat-note">· Most cats settle in within a day</span>
+      </div>
+    </div>
+
+    <!-- Review cards -->
+    <div class="proof__cards">
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <article class="proof__card fade-up" {{ block.shopify_attributes }}>
+            <div class="proof__card-img-wrap">
+              {%- if block.settings.photo != blank -%}
+                <img
+                  class="proof__card-img"
+                  src="{{ block.settings.photo | image_url: width: 600 }}"
+                  alt="{{ block.settings.photo.alt | default: block.settings.author | append: '\'s cat in DeskPaws' }}"
+                  loading="lazy"
+                  width="600"
+                  height="450"
+                >
+              {%- else -%}
+                {%- case forloop.index -%}
+                  {%- when 1 -%}
+                    <img class="proof__card-img" src="{{ 'hero-cat-top.png' | asset_url }}" alt="Cat in DeskPaws" loading="lazy" width="600" height="450">
+                  {%- when 2 -%}
+                    <img class="proof__card-img" src="{{ 'hero-lifestyle.png' | asset_url }}" alt="Cat in DeskPaws on desk" loading="lazy" width="600" height="450">
+                  {%- else -%}
+                    <img class="proof__card-img" src="{{ 'product-floating-front.png' | asset_url }}" alt="DeskPaws product" loading="lazy" width="600" height="450">
+                {%- endcase -%}
+              {%- endif -%}
+            </div>
+            <div class="proof__card-body">
+              <p class="proof__card-stars" aria-label="{{ block.settings.rating | default: 5 }} stars">
+                {%- assign stars = block.settings.rating | default: 5 | times: 1 -%}
+                {%- for i in (1..stars) -%}★{%- endfor -%}
+              </p>
+              <blockquote class="proof__card-quote">
+                "{{- block.settings.quote -}}"
+              </blockquote>
+              <cite class="proof__card-author">{{ block.settings.author }}</cite>
+              <p class="proof__card-verified">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M3.5 6l1.75 1.75L8.5 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Verified buyer
+              </p>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- else -%}
+
+        <!-- Default placeholder cards — replace with real reviews before launch -->
+        <article class="proof__card fade-up">
+          <div class="proof__card-img-wrap">
+            <img class="proof__card-img" src="{{ 'hero-cat-top.png' | asset_url }}" alt="Cat curled up in DeskPaws" loading="lazy" width="600" height="450">
+          </div>
+          <div class="proof__card-body">
+            <p class="proof__card-stars" aria-hidden="true">★★★★★</p>
+            <blockquote class="proof__card-quote">
+              "She naps in it all day. I can actually get things done — and she's right there when I want to pet her."
+            </blockquote>
+            <cite class="proof__card-author">Emma T.</cite>
+            <p class="proof__card-verified">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M3.5 6l1.75 1.75L8.5 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Verified buyer
+            </p>
+          </div>
+        </article>
+
+        <article class="proof__card fade-up">
+          <div class="proof__card-img-wrap">
+            <img class="proof__card-img" src="{{ 'hero-lifestyle.png' | asset_url }}" alt="Cat in DeskPaws on desk" loading="lazy" width="600" height="450">
+          </div>
+          <div class="proof__card-body">
+            <p class="proof__card-stars" aria-hidden="true">★★★★★</p>
+            <blockquote class="proof__card-quote">
+              "My 14-lb Maine Coon claimed it in one morning. I find him here before I even clock in. Solid buy."
+            </blockquote>
+            <cite class="proof__card-author">Jordan K.</cite>
+            <p class="proof__card-verified">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M3.5 6l1.75 1.75L8.5 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Verified buyer
+            </p>
+          </div>
+        </article>
+
+        <article class="proof__card fade-up">
+          <div class="proof__card-img-wrap">
+            <img class="proof__card-img" src="{{ 'product-floating-front.png' | asset_url }}" alt="DeskPaws gift" loading="lazy" width="600" height="450">
+          </div>
+          <div class="proof__card-body">
+            <p class="proof__card-stars" aria-hidden="true">★★★★★</p>
+            <blockquote class="proof__card-quote">
+              "Bought this as a gift for my sister who works from home. She said it's the best gift she's ever received — her cat agrees."
+            </blockquote>
+            <cite class="proof__card-author">Alex R.</cite>
+            <p class="proof__card-verified">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M3.5 6l1.75 1.75L8.5 4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Verified buyer
+            </p>
+          </div>
+        </article>
+
+      {%- endfor -%}
+
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Cats claim it faster than their owners expect."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Review photo (real cat UGC)",
+          "info": "Phone-quality photos of real cats on real desks convert best"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review quote",
+          "info": "Use real verbatim reviews only — do not fabricate"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Reviewer name",
+          "info": "First name + last initial is sufficient"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Social Proof" }
+  ]
+}
+{% endschema %}

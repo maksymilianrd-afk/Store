@@ -1,0 +1,137 @@
+<section class="hero section--cream" id="hero">
+  <div class="hero__inner">
+
+    <!-- ── Copy column ── -->
+    <div class="hero__copy">
+
+      <span class="hero__eyebrow fade-up">
+        {{- section.settings.eyebrow | default: 'The clamp-on desk bed for WFH cat parents' -}}
+      </span>
+
+      <h1 class="hero__headline fade-up">
+        {%- if section.settings.headline != blank -%}
+          {{ section.settings.headline }}
+        {%- else -%}
+          Finally — a <em>truce</em> with your feline coworker.
+        {%- endif -%}
+      </h1>
+
+      <p class="hero__subhead fade-up">
+        {{- section.settings.subheadline | default: 'The clamp-on desk bed that gives your cat their own space — right next to yours. No drilling. No drama. Just a very happy cat.' -}}
+      </p>
+
+      <div class="hero__cta-stack fade-up">
+        <a
+          href="{{ section.settings.cta_url | default: '#product-cta' }}"
+          class="btn btn--primary btn--lg"
+          id="hero-cta"
+        >
+          {{- section.settings.cta_text | default: 'Claim My Cat's Spot — $49' -}}
+        </a>
+      </div>
+
+      <ul class="hero__trust fade-up" aria-label="Why buy">
+        <li class="hero__trust-item">
+          <span class="hero__trust-icon" aria-hidden="true">✓</span>
+          30-day happy-cat guarantee
+        </li>
+        <li class="hero__trust-item">
+          <span class="hero__trust-icon" aria-hidden="true">✓</span>
+          Free shipping
+        </li>
+        <li class="hero__trust-item">
+          <span class="hero__trust-icon" aria-hidden="true">✓</span>
+          No drilling, no tools
+        </li>
+      </ul>
+
+    </div>
+
+    <!-- ── Visual column ── -->
+    <div class="hero__visual">
+      <div class="hero__img-frame fade-in">
+        {%- if section.settings.hero_image != blank -%}
+          <img
+            src="{{ section.settings.hero_image | image_url: width: 900 }}"
+            srcset="
+              {{ section.settings.hero_image | image_url: width: 480 }} 480w,
+              {{ section.settings.hero_image | image_url: width: 720 }} 720w,
+              {{ section.settings.hero_image | image_url: width: 900 }} 900w
+            "
+            sizes="(max-width: 768px) 100vw, 50vw"
+            alt="{{ section.settings.hero_image.alt | default: 'Cat resting in DeskPaws clamp-on desk bed beside a laptop' }}"
+            loading="eager"
+            fetchpriority="high"
+            width="900"
+            height="1125"
+          >
+        {%- else -%}
+          <img
+            src="{{ 'hero-lifestyle.png' | asset_url }}"
+            alt="Cat resting in DeskPaws clamp-on desk bed beside a laptop"
+            loading="eager"
+            fetchpriority="high"
+            width="900"
+            height="1125"
+          >
+        {%- endif -%}
+      </div>
+
+      <!-- Floating review badge -->
+      <div class="hero__float-badge fade-up">
+        <span class="hero__badge-stars" aria-hidden="true">★★★★★</span>
+        <p class="hero__badge-text">
+          "She claimed it<br>in 10 minutes"
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "The clamp-on desk bed for WFH cat parents"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline",
+      "info": "Use <em> for italic terracotta text. E.g. Finally — a <em>truce</em> with your feline coworker."
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "The clamp-on desk bed that gives your cat their own space — right next to yours. No drilling. No drama. Just a very happy cat."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA button text",
+      "default": "Claim My Cat's Spot — $49"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button URL",
+      "info": "Links to the add-to-cart section by default"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero lifestyle image",
+      "info": "Recommended: portrait orientation, 900×1125px or larger"
+    }
+  ],
+  "presets": [
+    { "name": "Hero" }
+  ]
+}
+{% endschema %}
