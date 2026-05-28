@@ -1,0 +1,28 @@
+{% layout 'theme' %}
+
+<section class="section--cream">
+  <div class="container" style="padding-block: 5rem; max-width: 780px;">
+    <h1
+      style="
+        font-family: var(--ff-serif);
+        font-size: var(--fs-h2);
+        font-weight: var(--fw-light);
+        line-height: 1.15;
+        letter-spacing: -.025em;
+        margin-bottom: 2.5rem;
+      "
+    >
+      {{ page.title }}
+    </h1>
+    <div
+      class="rte"
+      style="
+        font-size: var(--fs-lg);
+        line-height: var(--lh-relaxed);
+        color: var(--c-charcoal-70);
+      "
+    >
+      {{ page.content }}
+    </div>
+  </div>
+</section>

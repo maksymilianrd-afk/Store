@@ -1,0 +1,40 @@
+{% layout 'theme' %}
+
+<section class="section--cream" style="min-height: 60vh; display: flex; align-items: center;">
+  <div class="container" style="padding-block: 6rem; text-align: center;">
+
+    <p style="font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: .14em; text-transform: uppercase; color: var(--c-clay); margin-bottom: 1.5rem;">
+      404 — Page not found
+    </p>
+
+    <h1 style="font-family: var(--ff-serif); font-size: var(--fs-h1); font-weight: var(--fw-light); line-height: 1.1; letter-spacing: -.03em; color: var(--c-charcoal); margin-bottom: 1.5rem;">
+      This page wandered off —<br>
+      <em style="font-style: italic; color: var(--c-terracotta);">like a cat off a keyboard.</em>
+    </h1>
+
+    <p style="font-size: var(--fs-lg); color: var(--c-charcoal-70); line-height: var(--lh-relaxed); max-width: 480px; margin: 0 auto 3rem;">
+      The page you're looking for doesn't exist. But a cosy desk spot for your cat definitely does.
+    </p>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="{{ routes.root_url }}" class="btn btn--primary btn--lg">
+        Back to DeskPaws
+      </a>
+      <a href="{{ routes.root_url }}#product-cta" class="btn btn--ghost btn--lg">
+        Shop Now
+      </a>
+    </div>
+
+    <div style="margin-top: 5rem;">
+      <img
+        src="{{ 'hero-cat-top.png' | asset_url }}"
+        alt="Cat curled up in DeskPaws bed"
+        loading="lazy"
+        width="320"
+        height="400"
+        style="max-width: 280px; border-radius: var(--r-2xl); box-shadow: var(--sh-lg); margin-inline: auto;"
+      >
+    </div>
+
+  </div>
+</section>

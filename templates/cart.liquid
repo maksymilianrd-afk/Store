@@ -1,0 +1,134 @@
+{% layout 'theme' %}
+
+<section class="section--cream">
+  <div class="container" style="padding-block: 5rem; max-width: 860px;">
+
+    <h1
+      style="
+        font-family: var(--ff-serif);
+        font-size: var(--fs-h2);
+        font-weight: var(--fw-light);
+        letter-spacing: -.025em;
+        margin-bottom: 3rem;
+      "
+    >
+      Your cart
+    </h1>
+
+    {%- if cart.item_count > 0 -%}
+      {% form 'cart', cart %}
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem;">
+          {%- for item in cart.items -%}
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 100px 1fr auto;
+                gap: 1.5rem;
+                align-items: center;
+                padding: 1.5rem;
+                background: var(--c-sand);
+                border-radius: var(--r-lg);
+              "
+            >
+              {%- if item.image -%}
+                <img
+                  src="{{ item.image | image_url: width: 200 }}"
+                  alt="{{ item.image.alt | escape }}"
+                  width="100"
+                  height="100"
+                  style="border-radius: var(--r-sm); object-fit: cover; aspect-ratio: 1;"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <div style="width:100px;height:100px;background:var(--c-sand-dark);border-radius:var(--r-sm);"></div>
+              {%- endif -%}
+
+              <div>
+                <p style="font-weight: var(--fw-semibold); margin-bottom: .25rem;">{{ item.product.title }}</p>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p style="font-size: var(--fs-sm); color: var(--c-clay);">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <p style="font-size: var(--fs-sm); color: var(--c-charcoal-70); margin-top: .5rem;">{{ item.final_price | money }}</p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: .75rem;">
+                <input
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  style="
+                    width: 60px;
+                    padding: .375rem .625rem;
+                    border: 1.5px solid var(--c-charcoal-30);
+                    border-radius: var(--r-sm);
+                    text-align: center;
+                    font: inherit;
+                    font-size: var(--fs-sm);
+                  "
+                >
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--c-sand);
+            border-radius: var(--r-xl);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+          "
+        >
+          <div>
+            <p style="font-size: var(--fs-sm); color: var(--c-clay); margin-bottom: .25rem;">Subtotal</p>
+            <p
+              style="
+                font-family: var(--ff-serif);
+                font-size: 2rem;
+                font-weight: var(--fw-light);
+                color: var(--c-charcoal);
+              "
+            >
+              {{ cart.total_price | money }}
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button type="submit" name="update" class="btn btn--ghost">
+              Update cart
+            </button>
+            <button type="submit" name="checkout" class="btn btn--primary btn--lg">
+              Checkout
+            </button>
+          </div>
+        </div>
+
+      {% endform %}
+
+    {%- else -%}
+      <div style="text-align: center; padding: 5rem 0;">
+        <p
+          style="
+            font-family: var(--ff-serif);
+            font-size: var(--fs-h3);
+            font-weight: var(--fw-light);
+            color: var(--c-charcoal-70);
+            margin-bottom: 2rem;
+          "
+        >
+          Your cart is empty.
+        </p>
+        <a href="{{ routes.root_url }}" class="btn btn--primary btn--lg">
+          Shop DeskPaws
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
